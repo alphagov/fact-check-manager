@@ -482,4 +482,33 @@ RSpec.describe "FactCheckResponse", type: :request do
       end
     end
   end
+
+  context "when the permission check denies access" do
+    let(:request) { FactoryBot.create(:request) }
+
+    before do
+      GDS::SSO.test_user = FactoryBot.create(:user, :full, permissions: %w[signin])
+      allow_any_instance_of(AuthenticationHelper).to receive(:check_permissions).and_return(false)
+    end
+
+    it "does not render the response form" do
+      get respond_path(source_app: request.source_app, source_id: request.source_id)
+
+      expect(response).to have_http_status(:forbidden)
+    end
+
+    it "does not accept a response" do
+      post confirm_response_path(source_app: request.source_app, source_id: request.source_id),
+           params: { fact_check_response: { accepted: "true", body: "" } }
+
+      expect(response).to have_http_status(:forbidden)
+      expect(Response.count).to eq(0)
+    end
+
+    it "does not render the comparison" do
+      get compare_path(source_app: request.source_app, source_id: request.source_id)
+
+      expect(response).to have_http_status(:forbidden)
+    end
+  end
 end
