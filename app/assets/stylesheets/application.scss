@@ -1,7 +1,10 @@
-$govuk-page-width: 1140px;
+@use "govuk_publishing_components/base" with (
+  $govuk-page-width: 1140px
+);
+@use "govuk_publishing_components/core";
+@use "govuk_publishing_components/lib";
 
 // GOVUK Design System
-@import "govuk_publishing_components/specific-components";
 @import 'govuk_publishing_components/components/back-link';
 @import 'govuk_publishing_components/components/button';
 @import 'govuk_publishing_components/components/character-count';
@@ -21,6 +24,7 @@ $govuk-page-width: 1140px;
 @import 'govuk_publishing_components/components/tabs';
 @import 'govuk_publishing_components/components/tag';
 @import 'govuk_publishing_components/components/textarea';
+
 @import "nokodiff";
 @import "options_sidebar";
 @import "compare-editions";
