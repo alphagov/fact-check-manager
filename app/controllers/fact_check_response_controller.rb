@@ -92,7 +92,9 @@ private
   end
 
   def check_access
-    check_permissions(current_user, @request)
+    return if check_permissions(current_user, @request)
+
+    raise GDS::SSO::PermissionDeniedError, "You do not have permission to see this page."
   end
 
   def check_already_responded
