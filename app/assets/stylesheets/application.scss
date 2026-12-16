@@ -33,4 +33,6 @@
 @use "compare-editions";
 @use "response-form";
 @use "compare-markdown";
+
+$govuk-page-width: 1140px;
 @import "nokodiff";
