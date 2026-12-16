@@ -25,8 +25,12 @@
 @use 'govuk_publishing_components/components/tag';
 @use 'govuk_publishing_components/components/textarea';
 
-@use "nokodiff";
+// @use "nokodiff";
+// @use "nokodiff" with (
+//   $govuk-page-width: 1140px
+// );
 @use "options_sidebar";
 @use "compare-editions";
 @use "response-form";
 @use "compare-markdown";
+@import "nokodiff";
