@@ -16,7 +16,10 @@ class FactCheckComparisonController < ApplicationController
   end
 
   def compare
-    return unless token_bypass? || check_permissions(current_user, @request)
+    unless token_bypass? || check_permissions(current_user, @request)
+      raise GDS::SSO::PermissionDeniedError, "You do not have permission to see this page."
+    end
+
     return render "application/fact_check_expired" unless @request.diff_accessible?
 
     @current_content = @request.current_content.deep_symbolize_keys
