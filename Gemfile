@@ -34,7 +34,7 @@ end
 
 group :test do
   gem "climate_control"
-  gem "simplecov", "~>1.3"
+  gem "simplecov", "~>1.4"
   gem "webmock"
 end
 
